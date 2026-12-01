@@ -2,15 +2,17 @@
 setlocal EnableExtensions
 chcp 65001 >nul 2>&1
 
-rem Full setup needs one UAC elevation so machine-wide installers and services
-rem do not ask separately. Dry-run intentionally remains non-elevated.
+rem Full setup requires an elevated console. Dry-run intentionally remains
+rem non-elevated so it can be used for a safe preview.
 fltmc >nul 2>&1
 if errorlevel 1 (
     echo %* | findstr /I /C:"--dry-run" >nul
     if errorlevel 1 (
-        echo Requesting administrator privileges for the full setup...
-        powershell -NoProfile -Command "Start-Process -FilePath '%~f0' -ArgumentList '%*' -Verb RunAs"
-        exit /b 0
+        echo.
+        echo ERROR: setup_system.bat must be run as Administrator.
+        echo Right-click the file and select "Run as administrator".
+        if not "%ORCHESTRATOR_NO_PAUSE%"=="1" pause
+        exit /b 1
     )
 )
 

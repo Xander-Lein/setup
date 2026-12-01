@@ -69,6 +69,19 @@ Describe 'Windows setup acceptance requirements' {
         $apply | Should Match '--no-reboot'
     }
 
+    It 'uses standard as the default group and explains missing elevation' {
+        $entrypoints = @('setup_system.ps1', 'download_desired_apps.ps1', 'update_desired_apps.ps1')
+        foreach ($name in $entrypoints) {
+            Get-Text -Path (Join-Path $windowsRoot "src\$name") | Should Match "Group\s*=\s*'standard'"
+        }
+        $deleteEntrypoint = 'delete' + '_desired_apps.bat'
+        foreach ($name in @('setup_system.bat', 'download_desired_apps.bat', 'update_desired_apps.bat', 'apply_settings_to_desired_apps.bat', $deleteEntrypoint)) {
+            $text = Get-Text -Path (Join-Path $windowsRoot $name)
+            $text | Should Match 'must be run as Administrator'
+            $text | Should Match 'pause'
+        }
+    }
+
     It 'supports minimal, standard, and full groups in desired apps and CLI' {
         $fixture = Join-Path $PSScriptRoot 'fixtures\groups.toml'
         $minimal = Read-DesiredApps -TomlPath $fixture -Group minimal
@@ -104,6 +117,21 @@ Describe 'Windows setup acceptance requirements' {
             ($text -match 'Test-Path|Get-Command|Get-Service|Get-AppxPackage|detect|support|поддерж') |
                 Should Be $true
         }
+    }
+
+    It 'keeps the real desired-apps profiles ordered and nested' {
+        $desired = Join-Path $windowsRoot 'desired-apps.toml'
+        $minimal = [Collections.Generic.HashSet[string]]::new(
+            [string[]](Read-DesiredApps -TomlPath $desired -Group minimal).AppIds
+        )
+        $standard = [Collections.Generic.HashSet[string]]::new(
+            [string[]](Read-DesiredApps -TomlPath $desired -Group standard).AppIds
+        )
+        $full = [Collections.Generic.HashSet[string]]::new(
+            [string[]](Read-DesiredApps -TomlPath $desired -Group full).AppIds
+        )
+        @($minimal | Where-Object { -not $standard.Contains($_) }).Count | Should Be 0
+        @($standard | Where-Object { -not $full.Contains($_) }).Count | Should Be 0
     }
 
     It 'keeps app removal out of the acceptance run' {
