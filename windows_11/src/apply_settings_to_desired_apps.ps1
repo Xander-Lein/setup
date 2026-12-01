@@ -1,0 +1,24 @@
+﻿#Requires -Version 5.1
+param(
+    [string]$RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path,
+    [string]$SettingsToml = 'desired-apps-settings.toml',
+    [switch]$DryRun,
+    [switch]$VerboseMode,
+    [switch]$NoReboot
+)
+$ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot 'lib\Test-ThroneCapability.ps1') # Throne capability detection only.
+Write-Host '=== Apply settings to desired apps ===' -ForegroundColor Cyan
+$systemPs1 = Join-Path $PSScriptRoot 'modules\configure_system_utilities.ps1'
+& $systemPs1 -DryRun:$DryRun -NoReboot:$NoReboot
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+$assocPs1 = Join-Path $PSScriptRoot 'configure-file-associations.ps1'
+if ($DryRun) {
+    Write-Host '[dry-run] Настроить файловые ассоциации.' -ForegroundColor Yellow
+} else {
+    & $assocPs1 -RepoRoot $RepoRoot -SettingsToml $SettingsToml
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+}
+Invoke-ThroneAutostart
+Write-Host 'Готово.' -ForegroundColor Green
+exit 0

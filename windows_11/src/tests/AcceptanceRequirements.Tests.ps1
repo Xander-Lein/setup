@@ -1,0 +1,105 @@
+﻿#Requires -Version 5.1
+
+Describe 'Windows setup acceptance requirements' {
+    BeforeAll {
+        $windowsRoot = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
+        $repoRoot = (Resolve-Path (Join-Path $windowsRoot '..')).Path
+        $libDir = Join-Path $PSScriptRoot '..\lib'
+        . (Join-Path $libDir 'Read-DesiredApps.ps1')
+
+        function Get-Text {
+            param([Parameter(Mandatory)][string]$Path)
+            return (Get-Content -LiteralPath $Path -Raw -Encoding UTF8)
+        }
+
+        function Get-ProductFiles {
+            param([Parameter(Mandatory)][string]$Root)
+            $testsPath = [IO.Path]::GetFullPath($PSScriptRoot)
+            return Get-ChildItem -LiteralPath $Root -Recurse -File |
+                Where-Object { -not $_.FullName.StartsWith($testsPath, [StringComparison]::OrdinalIgnoreCase) }
+        }
+    }
+
+    It 'uses windows_11 as the Windows platform directory' {
+        Test-Path -LiteralPath (Join-Path $repoRoot 'windows_11') | Should Be $true
+        Test-Path -LiteralPath (Join-Path $repoRoot 'windows') | Should Be $false
+    }
+
+    It 'contains a cachyos scaffold' {
+        $cachyosRoot = Join-Path $repoRoot 'cachyos'
+        Test-Path -LiteralPath $cachyosRoot | Should Be $true
+        Test-Path -LiteralPath (Join-Path $cachyosRoot 'README.md') | Should Be $true
+        @(Get-ChildItem -LiteralPath $cachyosRoot -Recurse -File).Count | Should BeGreaterThan 0
+    }
+
+    It 'does not retain removed terminal, editor, Cursor, AutoHotkey, or Win hotkey logic' {
+        $removed = 'Alacritty|MSYS2|zsh|Neovim|AutoHotkey|Win\+[TFBMV]|setup-hotkeys'
+        $matches = foreach ($file in Get-ProductFiles -Root $repoRoot) {
+            Select-String -LiteralPath $file.FullName -Pattern $removed -AllMatches
+        }
+        @($matches).Count | Should Be 0
+    }
+
+    It 'preserves Russian and Polish languages and the default input method' {
+        $utilities = Join-Path $windowsRoot 'src\modules\configure_system_utilities.ps1'
+        $text = Get-Text -Path $utilities
+        $text | Should Match 'ru-RU'
+        $text | Should Match 'pl-PL'
+        $text | Should Match '0419:00000419'
+    }
+
+    It 'supports dry-run, verbose, and no-reboot in the public Windows CLI' {
+        foreach ($name in @('setup_system.bat', 'download_desired_apps.bat', 'update_desired_apps.bat', 'apply_settings_to_desired_apps.bat')) {
+            $text = Get-Text -Path (Join-Path $windowsRoot $name)
+            $text | Should Match '--dry-run'
+            $text | Should Match '--verbose'
+        }
+        $setup = Get-Text -Path (Join-Path $windowsRoot 'setup_system.bat')
+        $apply = Get-Text -Path (Join-Path $windowsRoot 'apply_settings_to_desired_apps.bat')
+        $setup | Should Match '--no-reboot'
+        $apply | Should Match '--no-reboot'
+    }
+
+    It 'supports minimal and full groups in desired apps and CLI' {
+        $fixture = Join-Path $PSScriptRoot 'fixtures\groups.toml'
+        $minimal = Read-DesiredApps -TomlPath $fixture -Group minimal
+        $full = Read-DesiredApps -TomlPath $fixture -Group full
+
+        $minimal.AppIds | Should Be @('minimal.app')
+        $full.AppIds | Should Be @('full.app')
+
+        foreach ($name in @('download_desired_apps.bat', 'update_desired_apps.bat', 'setup_system.bat')) {
+            $text = Get-Text -Path (Join-Path $windowsRoot $name)
+            $text | Should Match '--group'
+        }
+        $download = Get-Text -Path (Join-Path $windowsRoot 'src\download-desired-apps-by-winget.ps1')
+        $download | Should Match 'Group'
+    }
+
+    It 'propagates update_desired_apps failures and does not mask them' {
+        $batch = Get-Text -Path (Join-Path $windowsRoot 'update_desired_apps.bat')
+        $batch | Should Match 'errorlevel'
+        $batch | Should Match 'exit /b 1'
+        $batch | Should Match 'exit /b (%ERRORLEVEL%|!ERRORLEVEL!)'
+    }
+
+    It 'guards Throne automation behind real capability detection' {
+        $files = Get-ProductFiles -Root $repoRoot
+        $throneMatches = foreach ($file in $files) {
+            Select-String -LiteralPath $file.FullName -Pattern 'Throne' -AllMatches
+        }
+        foreach ($match in @($throneMatches)) {
+            $text = Get-Text -Path $match.Path
+            ($text -match 'Test-Path|Get-Command|Get-Service|Get-AppxPackage|detect|support|поддерж') |
+                Should Be $true
+        }
+    }
+
+    It 'keeps app removal out of the acceptance run' {
+        $testFiles = Get-ChildItem -LiteralPath $PSScriptRoot -Recurse -File -Filter '*.ps1'
+        $unsafe = foreach ($file in $testFiles) {
+            Select-String -LiteralPath $file.FullName -Pattern 'delete_desired_apps(\.ps1|\.bat)?(?!.*--dry-run)' -AllMatches
+        }
+        @($unsafe).Count | Should Be 0
+    }
+}

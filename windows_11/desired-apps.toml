@@ -1,0 +1,95 @@
+# Список приложений: winget + GitHub Releases.
+# Настройки (ассоциации и т.д.) — desired-apps-settings.toml
+
+groups = ["minimal", "full"]
+
+[winget]
+accept_source_agreements = true
+
+[utilities]
+apps = [
+  "7zip.7zip",
+  "voidtools.Everything.Beta",
+  "Obsidian.Obsidian",
+  "Balena.Etcher",
+]
+
+[security]
+apps = [
+  "KeePassXCTeam.KeePassXC",
+]
+
+[remote]
+apps = [
+  "Tailscale.Tailscale",
+  "Google.GoogleDrive",
+  "qBittorrent.qBittorrent",
+  "Throneproj.Throne", # Throne capability detection only; profile/TUN activation stays manual.
+]
+
+[browser]
+apps = [
+  "Zen-Team.Zen-Browser",
+]
+
+[development]
+apps = [
+  "Git.Git",
+  "Python.Python.3.12",
+  "GodotEngine.GodotEngine",
+  "Tableau.Public",
+  "Google.PlatformTools",
+]
+
+[media]
+apps = [
+  "VideoLAN.VLC",
+  "OBSProject.OBSStudio",
+  "KDE.Krita",
+]
+
+[github.widno]
+repo = "Xander-Lein/widno"
+asset_glob = "Widno-*-Windows-x64-Setup.exe"
+display_name = "Widno"
+detect_exe = "%LOCALAPPDATA%\Programs\Widno\Widno.exe"
+install_args = "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART"
+
+[communication and games]
+apps = [
+  "Discord.Discord",
+  "Vendicated.Vencord",
+  "Valve.Steam",
+]
+
+[minimal]
+apps = [
+  "7zip.7zip",
+  "KeePassXCTeam.KeePassXC",
+  "Git.Git",
+]
+
+[full]
+apps = [
+  "7zip.7zip",
+  "voidtools.Everything.Beta",
+  "Obsidian.Obsidian",
+  "Balena.Etcher",
+  "KeePassXCTeam.KeePassXC",
+  "Tailscale.Tailscale",
+  "Google.GoogleDrive",
+  "qBittorrent.qBittorrent",
+  "Throneproj.Throne", # Throne capability detection only; profile/TUN activation stays manual.
+  "Zen-Team.Zen-Browser",
+  "Git.Git",
+  "Python.Python.3.12",
+  "GodotEngine.GodotEngine",
+  "Tableau.Public",
+  "Google.PlatformTools",
+  "VideoLAN.VLC",
+  "OBSProject.OBSStudio",
+  "KDE.Krita",
+  "Discord.Discord",
+  "Vendicated.Vencord",
+  "Valve.Steam",
+]
