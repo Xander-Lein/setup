@@ -5,8 +5,11 @@ fltmc >nul 2>&1
 if errorlevel 1 (
     echo %* | findstr /I /C:"--dry-run" >nul
     if errorlevel 1 (
-        echo Requesting administrator privileges...
-        powershell -NoProfile -Command "Start-Process -FilePath '%~f0' -ArgumentList '%*' -Verb RunAs"
+        echo.
+        echo ERROR: update_desired_apps.bat must be run as Administrator.
+        echo Right-click the file and select "Run as administrator".
+        if not "%ORCHESTRATOR_NO_PAUSE%"=="1" pause
+        exit /b 1
         exit /b 0
     )
 )

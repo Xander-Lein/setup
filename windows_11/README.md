@@ -9,6 +9,14 @@
 
 Все основные entrypoints поддерживают `--dry-run`, `--verbose`; setup/apply также поддерживают `--no-reboot`. `download`, `update` и `setup` поддерживают `--group minimal|standard|full`. По умолчанию выбирается `standard`.
 
+Профили:
+
+- `minimal` — Git, 7-Zip, KeePassXC, Python, Zen Browser, Throne и
+  `ai_workflow`;
+- `standard` — minimal плюс Everything, Obsidian, Tailscale, Google Drive,
+  qBittorrent, Widno, Platform Tools, VLC, Discord, Vencord и Steam;
+- `full` — standard плюс Balena Etcher, Godot, Krita, OBS Studio и Tableau.
+
 Throne устанавливается как обычное приложение, но его профиль/TUN не переключаются автоматически: сценарий выполняет только безопасную capability detection и предупреждает о ручном шаге, если надёжная поддержка не обнаружена.
 
 Удаление приложений выполняется только через `delete_desired_apps.bat` по явному действию пользователя и не запускается тестами.
@@ -16,11 +24,10 @@ Throne устанавливается как обычное приложение
 `desired-apps.toml` использует единые `[[apps]]` records. У каждой записи есть
 `id`, `description`, `source` и `groups`; GitHub-приложения дополнительно
 содержат `repository` и `asset_glob`. Настройки приложения находятся рядом
-с ним в `[[apps.settings]]`. Отдельный `desired-apps-settings.toml` больше не нужен.
+с ним в `[[apps.settings]]`.
 
 `ai_workflow` входит в `desired-apps.toml` как workflow-интеграция. При
 `download_desired_apps.bat` или `setup_system.bat` репозиторий клонируется/
 обновляется, затем запускается официальный `install_and_autosync/install.ps1`.
 Он сразу синхронизирует пользовательский `.cursor` и создаёт ежедневную задачу
-Task Scheduler. Старый `src/link_ai_workflow_cursor.ps1` оставлен как
-совместимый ручной wrapper и больше не создаёт `.ai_workflow.toml`.
+Task Scheduler. Отдельный project-local wrapper больше не нужен.

@@ -136,19 +136,17 @@ winget upgrade завершился с кодом $($result.ExitCode) для $Ap
 }
 
 Write-Host "winget ($Mode): $($parsed.AppIds.Count) приложений" -ForegroundColor Cyan
-foreach ($groupName in $parsed.Groups.Keys | Sort-Object) {
-    if (@($parsed.Apps).Count -gt 0) {
-        $ids = @(
-            $parsed.Apps |
-                Where-Object { $_.source -eq 'winget' -and @($_.groups) -contains $groupName } |
-                ForEach-Object { $_.id }
-        )
-    } else {
-        $ids = $parsed.Groups[$groupName]
-    }
-    if ($ids.Count -gt 0) {
-        Write-Host "  [$groupName]: $($ids -join ', ')"
-    }
+if (@($parsed.Apps).Count -gt 0) {
+    $selectedIds = @(
+        $parsed.Apps |
+            Where-Object { $_.source -eq 'winget' -and @($_.groups) -contains $parsed.SelectedGroup } |
+            ForEach-Object { $_.id }
+    )
+} else {
+    $selectedIds = @($parsed.Groups[$parsed.SelectedGroup])
+}
+if ($selectedIds.Count -gt 0) {
+    Write-Host "  [$($parsed.SelectedGroup)]: $($selectedIds -join ', ')"
 }
 
 if ($DryRun) {

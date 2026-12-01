@@ -12,7 +12,7 @@ $test = Join-Path $src 'run-tests.ps1'
 & powershell -NoProfile -ExecutionPolicy Bypass -File $test
 if ($LASTEXITCODE -ne 0) { $failed = $true }
 
-$bats = @('download_desired_apps.bat', 'update_desired_apps.bat', 'apply_settings_to_desired_apps.bat', 'setup_system.bat', 'refresh_session.bat')
+$bats = @('download_desired_apps.bat', 'update_desired_apps.bat', 'apply_settings_to_desired_apps.bat', 'setup_system.bat')
 $env:ORCHESTRATOR_NO_PAUSE = '1'
 foreach ($bat in $bats) {
     Write-Host "dry-run: $bat" -ForegroundColor DarkGray

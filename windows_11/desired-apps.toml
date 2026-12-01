@@ -1,4 +1,4 @@
-# Приложения описываются один раз. Поле groups управляет --group minimal|standard|full.
+# Приложения описываются один раз. Поле groups управляет --group minimal|standard|full. По умолчанию стоит брать standard
 # description выводится в подробном режиме и объясняет назначение программы.
 groups = ["minimal", "standard", "full"]
 
@@ -71,19 +71,19 @@ groups = ["standard", "full"]
 id = "Throneproj.Throne"
 description = "Throne — VPN/proxy-клиент; включение профиля остаётся ручным."
 source = "winget"
-groups = ["standard", "full"]
+groups = ["minimal", "standard", "full"]
 
 [[apps]]
 id = "Zen-Team.Zen-Browser"
 description = "Zen Browser — браузер на базе Firefox."
 source = "winget"
-groups = ["standard", "full"]
+groups = ["minimal", "standard", "full"]
 
 [[apps]]
 id = "Python.Python.3.12"
 description = "Python — язык программирования и среда выполнения."
 source = "winget"
-groups = ["full"]
+groups = ["minimal", "standard", "full"]
 
 [[apps]]
 id = "GodotEngine.GodotEngine"
@@ -101,7 +101,7 @@ groups = ["full"]
 id = "Google.PlatformTools"
 description = "Android Platform Tools — adb и fastboot."
 source = "winget"
-groups = ["full"]
+groups = ["standard", "full"]
 
 [[apps]]
 id = "VideoLAN.VLC"
@@ -131,13 +131,13 @@ groups = ["standard", "full"]
 id = "Vendicated.Vencord"
 description = "Vencord — модификации Discord."
 source = "winget"
-groups = ["full"]
+groups = ["standard", "full"]
 
 [[apps]]
 id = "Valve.Steam"
 description = "Steam — магазин и платформа для игр."
 source = "winget"
-groups = ["full"]
+groups = ["standard", "full"]
 
 [[apps]]
 id = "github.widno"
