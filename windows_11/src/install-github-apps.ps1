@@ -4,8 +4,8 @@ param(
     [string]$TomlFile = 'desired-apps.toml',
     [ValidateSet('InstallOnly', 'UpgradeOnly')]
     [string]$Mode = 'InstallOnly',
-    [ValidateSet('minimal', 'full')]
-    [string]$Group = 'full',
+    [ValidateSet('minimal', 'standard', 'full')]
+    [string]$Group = 'standard',
     [switch]$DryRun,
     [switch]$VerboseMode
 )

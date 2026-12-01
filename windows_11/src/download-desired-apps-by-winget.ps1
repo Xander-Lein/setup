@@ -2,8 +2,8 @@
 param(
     [string]$RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path,
     [string]$TomlFile = 'desired-apps.toml',
-    [ValidateSet('minimal', 'full')]
-    [string]$Group = 'full',
+    [ValidateSet('minimal', 'standard', 'full')]
+    [string]$Group = 'standard',
     [ValidateSet('InstallOnly', 'UpgradeOnly')]
     [string]$Mode = 'UpgradeOnly',
     [switch]$DryRun,
@@ -137,7 +137,15 @@ winget upgrade завершился с кодом $($result.ExitCode) для $Ap
 
 Write-Host "winget ($Mode): $($parsed.AppIds.Count) приложений" -ForegroundColor Cyan
 foreach ($groupName in $parsed.Groups.Keys | Sort-Object) {
-    $ids = $parsed.Groups[$groupName]
+    if (@($parsed.Apps).Count -gt 0) {
+        $ids = @(
+            $parsed.Apps |
+                Where-Object { $_.source -eq 'winget' -and @($_.groups) -contains $groupName } |
+                ForEach-Object { $_.id }
+        )
+    } else {
+        $ids = $parsed.Groups[$groupName]
+    }
     if ($ids.Count -gt 0) {
         Write-Host "  [$groupName]: $($ids -join ', ')"
     }

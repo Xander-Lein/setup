@@ -11,10 +11,12 @@
 
 ```bat
 cd setup\windows_11
-setup_system.bat --group full --verbose --no-reboot
+setup_system.bat --group standard --verbose --no-reboot
 ```
 
-Поддерживаются группы `minimal` и `full`; по умолчанию используется `full`. Для проверки используйте `--dry-run`. Удаление приложений намеренно не входит в smoke/acceptance запуск и требует отдельного явного действия.
+Поддерживаются группы `minimal`, `standard` и `full`; по умолчанию используется
+`standard`. Для проверки используйте `--dry-run`. Удаление приложений намеренно
+не входит в smoke/acceptance запуск и требует отдельного явного действия.
 
 ## Cursor AI workflow
 

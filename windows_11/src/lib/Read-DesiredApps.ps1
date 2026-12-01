@@ -7,8 +7,8 @@ function Read-DesiredApps {
     param(
         [Parameter(Mandatory)]
         [string]$TomlPath,
-        [ValidateSet('minimal', 'full')]
-        [string]$Group = 'full'
+        [ValidateSet('minimal', 'standard', 'full')]
+        [string]$Group = 'standard'
     )
 
     if (-not (Test-Path -LiteralPath $TomlPath)) {

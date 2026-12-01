@@ -1,7 +1,7 @@
 ﻿#Requires -Version 5.1
 param(
     [string]$RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path,
-    [ValidateSet('minimal', 'full')][string]$Group = 'full',
+    [ValidateSet('minimal', 'standard', 'full')][string]$Group = 'standard',
     [switch]$DryRun,
     [switch]$VerboseMode,
     [switch]$NoReboot

@@ -1,6 +1,6 @@
-# Приложения описываются один раз. Поле groups управляет --group minimal|full.
+# Приложения описываются один раз. Поле groups управляет --group minimal|standard|full.
 # description выводится в подробном режиме и объясняет назначение программы.
-groups = ["minimal", "full"]
+groups = ["minimal", "standard", "full"]
 
 [winget]
 accept_source_agreements = true
@@ -9,7 +9,7 @@ accept_source_agreements = true
 id = "ai_workflow"
 description = "ai_workflow — пользовательские skills, rules и hooks для Cursor."
 source = "workflow"
-groups = ["minimal", "full"]
+groups = ["minimal", "standard", "full"]
 repository = "Xander-Lein/ai_workflow"
 installer = "install_and_autosync/install.ps1"
 
@@ -17,31 +17,31 @@ installer = "install_and_autosync/install.ps1"
 id = "Git.Git"
 description = "Git — система контроля версий для работы с исходным кодом."
 source = "winget"
-groups = ["minimal", "full"]
+groups = ["minimal", "standard", "full"]
 
 [[apps]]
 id = "7zip.7zip"
 description = "7-Zip — архиватор файлов."
 source = "winget"
-groups = ["minimal", "full"]
+groups = ["minimal", "standard", "full"]
 
 [[apps]]
 id = "KeePassXCTeam.KeePassXC"
 description = "KeePassXC — локальный менеджер паролей."
 source = "winget"
-groups = ["minimal", "full"]
+groups = ["minimal", "standard", "full"]
 
 [[apps]]
 id = "voidtools.Everything.Beta"
 description = "Everything — быстрый поиск файлов по имени."
 source = "winget"
-groups = ["full"]
+groups = ["standard", "full"]
 
 [[apps]]
 id = "Obsidian.Obsidian"
 description = "Obsidian — заметки и база знаний в Markdown."
 source = "winget"
-groups = ["full"]
+groups = ["standard", "full"]
 
 [[apps]]
 id = "Balena.Etcher"
@@ -53,31 +53,31 @@ groups = ["full"]
 id = "Tailscale.Tailscale"
 description = "Tailscale — защищённая mesh-сеть между устройствами."
 source = "winget"
-groups = ["full"]
+groups = ["standard", "full"]
 
 [[apps]]
 id = "Google.GoogleDrive"
 description = "Google Drive — синхронизация файлов с облаком."
 source = "winget"
-groups = ["full"]
+groups = ["standard", "full"]
 
 [[apps]]
 id = "qBittorrent.qBittorrent"
 description = "qBittorrent — BitTorrent-клиент."
 source = "winget"
-groups = ["full"]
+groups = ["standard", "full"]
 
 [[apps]]
 id = "Throneproj.Throne"
 description = "Throne — VPN/proxy-клиент; включение профиля остаётся ручным."
 source = "winget"
-groups = ["full"]
+groups = ["standard", "full"]
 
 [[apps]]
 id = "Zen-Team.Zen-Browser"
 description = "Zen Browser — браузер на базе Firefox."
 source = "winget"
-groups = ["full"]
+groups = ["standard", "full"]
 
 [[apps]]
 id = "Python.Python.3.12"
@@ -107,7 +107,7 @@ groups = ["full"]
 id = "VideoLAN.VLC"
 description = "VLC — универсальный медиаплеер."
 source = "winget"
-groups = ["full"]
+groups = ["standard", "full"]
 
 [[apps]]
 id = "OBSProject.OBSStudio"
@@ -125,7 +125,7 @@ groups = ["full"]
 id = "Discord.Discord"
 description = "Discord — голосовое общение и сообщества."
 source = "winget"
-groups = ["full"]
+groups = ["standard", "full"]
 
 [[apps]]
 id = "Vendicated.Vencord"
@@ -143,7 +143,7 @@ groups = ["full"]
 id = "github.widno"
 description = "Widno — просмотрщик изображений."
 source = "github"
-groups = ["full"]
+groups = ["standard", "full"]
 repository = "Xander-Lein/widno"
 asset_glob = "Widno-*-Windows-x64-Setup.exe"
 display_name = "Widno"

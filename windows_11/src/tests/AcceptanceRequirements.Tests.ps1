@@ -69,13 +69,15 @@ Describe 'Windows setup acceptance requirements' {
         $apply | Should Match '--no-reboot'
     }
 
-    It 'supports minimal and full groups in desired apps and CLI' {
+    It 'supports minimal, standard, and full groups in desired apps and CLI' {
         $fixture = Join-Path $PSScriptRoot 'fixtures\groups.toml'
         $minimal = Read-DesiredApps -TomlPath $fixture -Group minimal
+        $standard = Read-DesiredApps -TomlPath $fixture -Group standard
         $full = Read-DesiredApps -TomlPath $fixture -Group full
 
         $minimal.AppIds | Should Be @('minimal.app')
-        $full.AppIds | Should Be @('full.app')
+        $standard.AppIds | Should Be @('minimal.app', 'standard.app')
+        $full.AppIds | Should Be @('full.app', 'minimal.app', 'standard.app')
 
         foreach ($name in @('download_desired_apps.bat', 'update_desired_apps.bat', 'setup_system.bat')) {
             $text = Get-Text -Path (Join-Path $windowsRoot $name)

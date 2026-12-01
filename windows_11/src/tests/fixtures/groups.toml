@@ -1,11 +1,19 @@
-groups = ["minimal", "full"]
+groups = ["minimal", "standard", "full"]
 
 [minimal]
 apps = [
   "minimal.app",
 ]
 
+[standard]
+apps = [
+  "minimal.app",
+  "standard.app",
+]
+
 [full]
 apps = [
+  "minimal.app",
+  "standard.app",
   "full.app",
 ]
