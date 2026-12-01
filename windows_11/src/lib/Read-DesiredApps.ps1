@@ -21,7 +21,11 @@ function Read-DesiredApps {
         accept_source_agreements = $true
     }
     $githubApps = @{}
+    $workflows = @{}
     $associations = @{}
+    $apps = [System.Collections.Generic.List[hashtable]]::new()
+    $currentApp = $null
+    $currentAppSetting = $null
     $currentGroup = $null
     $currentSectionKind = $null   # winget | wingetGroup | github | association
     $currentSectionId = $null
@@ -37,6 +41,27 @@ function Read-DesiredApps {
         if ($hashIdx -ge 0) {
             $line = $line.Substring(0, $hashIdx).TrimEnd()
             if ($line.Length -eq 0) { continue }
+        }
+
+        if ($line -eq '[[apps]]') {
+            $currentApp = @{
+                settings = [System.Collections.Generic.List[hashtable]]::new()
+                groups = [System.Collections.Generic.List[string]]::new()
+            }
+            $apps.Add($currentApp)
+            $currentAppSetting = $null
+            $currentSectionKind = 'app'
+            continue
+        }
+
+        if ($line -eq '[[apps.settings]]') {
+            if ($null -eq $currentApp) {
+                throw '[[apps.settings]] требует предшествующую секцию [[apps]].'
+            }
+            $currentAppSetting = @{}
+            $currentApp.settings.Add($currentAppSetting)
+            $currentSectionKind = 'appSetting'
+            continue
         }
 
         if ($line -match '^\[([^\]]+)\]\s*$') {
@@ -70,6 +95,15 @@ function Read-DesiredApps {
                 if (-not $groups.ContainsKey($currentGroup)) {
                     $groups[$currentGroup] = [System.Collections.Generic.List[string]]::new()
                 }
+            }
+            continue
+        }
+
+        if ($currentSectionKind -eq 'app' -or $currentSectionKind -eq 'appSetting') {
+            $target = if ($currentSectionKind -eq 'app') { $currentApp } else { $currentAppSetting }
+            $kv = Parse-TomlKeyValue -Line $line
+            if ($kv) {
+                $target[$kv.Key] = $kv.Value
             }
             continue
         }
@@ -152,12 +186,68 @@ function Read-DesiredApps {
         }
     }
 
+    if ($apps.Count -gt 0) {
+        $selectedApps = @(
+            $apps | Where-Object {
+                @($_.groups) -contains $Group
+            }
+        )
+        $groups = @{}
+        foreach ($app in $selectedApps) {
+            foreach ($groupName in @($app.groups)) {
+                if (-not $groups.ContainsKey($groupName)) {
+                    $groups[$groupName] = [System.Collections.Generic.List[string]]::new()
+                }
+                $groups[$groupName].Add([string]$app.id)
+            }
+
+            if ([string]$app.source -eq 'github') {
+                $githubConfig = @{}
+                foreach ($key in @('repository', 'repo', 'asset_glob', 'display_name', 'detect_exe', 'install_args')) {
+                    if ($app.ContainsKey($key)) {
+                        $githubConfig[$key] = $app[$key]
+                    }
+                }
+                if (-not $githubConfig.ContainsKey('repo') -and $githubConfig.ContainsKey('repository')) {
+                    $githubConfig.repo = $githubConfig.repository
+                }
+                $githubId = ([string]$app.id) -replace '^github\.', ''
+                $githubApps[$githubId] = $githubConfig
+            }
+            if ([string]$app.source -eq 'workflow') {
+                $workflowId = [string]$app.id
+                $workflowConfig = @{}
+                foreach ($key in @('repository', 'installer', 'branch')) {
+                    if ($app.ContainsKey($key)) {
+                        $workflowConfig[$key] = $app[$key]
+                    }
+                }
+                $workflows[$workflowId] = $workflowConfig
+            }
+
+            foreach ($setting in @($app.settings)) {
+                if ([string]$setting.type -eq 'file_association') {
+                    $associationId = if ($setting.name) { [string]$setting.name } else { [string]$app.id }
+                    $associations[$associationId] = $setting
+                }
+            }
+        }
+        $allApps = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+        foreach ($app in $selectedApps) {
+            if ([string]$app.source -eq 'winget') {
+                $allApps.Add([string]$app.id) | Out-Null
+            }
+        }
+    }
+
     return [PSCustomObject]@{
         Groups = $groups
         SelectedGroup = $Group
         AppIds = [string[]]($allApps | Sort-Object)
+        Apps = @($selectedApps)
         Winget = $winget
         GitHubApps = $githubApps
+        Workflows = $workflows
         Associations = $associations
     }
 }
@@ -172,6 +262,11 @@ function Parse-TomlKeyValue {
     }
     if ($Line -match '^([A-Za-z0-9_]+)\s*=\s*(true|false)\s*$') {
         return @{ Key = $Matches[1]; Value = ($Matches[2] -eq 'true') }
+    }
+    if ($Line -match '^([A-Za-z0-9_]+)\s*=\s*\[(.*)\]\s*$') {
+        $items = [regex]::Matches($Matches[2], '"([^"]*)"') |
+            ForEach-Object { $_.Groups[1].Value }
+        return @{ Key = $Matches[1]; Value = [string[]]$items }
     }
     return $null
 }

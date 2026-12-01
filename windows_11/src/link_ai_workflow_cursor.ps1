@@ -112,18 +112,5 @@ foreach ($entry in @($scriptName) + $linkedEntries) {
 
 $utf8NoBom = New-Object System.Text.UTF8Encoding $false
 [IO.File]::WriteAllLines($gitignorePath, $ignoreLines, $utf8NoBom)
-$manifestPath = Join-Path $ProjectRoot '.ai_workflow.toml'
-if (-not (Test-Path -LiteralPath $manifestPath)) {
-    $manifest = @"
-[ai_workflow]
-repository = "$WorkflowRepository"
-ref = "main"
-
-[links]
-components = ["commands", "skills", "rules", "agents", "hooks"]
-"@
-    [IO.File]::WriteAllText($manifestPath, $manifest.Trim() + "`r`n", $utf8NoBom)
-    Write-Host "Создан manifest: $manifestPath" -ForegroundColor DarkGray
-}
 Write-Host "Обновлён: $gitignorePath" -ForegroundColor DarkGray
-Write-Host 'Готово. Перезапустите Cursor или переоткройте проект.' -ForegroundColor Green
+Write-Host 'Готово. Для новой установки используйте официальный install_and_autosync из ai_workflow.' -ForegroundColor Green

@@ -1,0 +1,30 @@
+groups = ["minimal", "full"]
+
+[[apps]]
+id = "ai_workflow"
+description = "ai_workflow — пользовательские skills, rules и hooks для Cursor."
+source = "workflow"
+groups = ["minimal", "full"]
+repository = "Xander-Lein/ai_workflow"
+installer = "install_and_autosync/install.ps1"
+
+[[apps]]
+id = "Git.Git"
+description = "Git — контроль версий."
+source = "winget"
+groups = ["minimal", "full"]
+
+[[apps]]
+id = "github.widno"
+description = "Widno — просмотрщик изображений."
+source = "github"
+groups = ["full"]
+repository = "Xander-Lein/widno"
+asset_glob = "Widno-*-Windows-x64-Setup.exe"
+
+[[apps.settings]]
+type = "file_association"
+name = "widno_photos"
+prog_id = "Widno.Image"
+friendly_name = "Widno image"
+extensions = [".jpg", ".png"]

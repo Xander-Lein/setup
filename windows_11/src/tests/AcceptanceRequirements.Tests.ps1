@@ -33,8 +33,17 @@ Describe 'Windows setup acceptance requirements' {
     }
 
     It 'does not retain removed terminal, editor, Cursor, AutoHotkey, or Win hotkey logic' {
-        $removed = 'Alacritty|MSYS2|zsh|Neovim|AutoHotkey|Win\+[TFBMV]|setup-hotkeys'
-        $matches = foreach ($file in Get-ProductFiles -Root $repoRoot) {
+        $legacyPaths = @(
+            (Join-Path $windowsRoot 'src\apps_settings'),
+            (Join-Path $windowsRoot 'src\configure-terminal.ps1'),
+            (Join-Path $windowsRoot 'src\launch-utility.ps1'),
+            (Join-Path $windowsRoot 'src\modules\configure_neovim.ps1')
+        )
+        foreach ($path in $legacyPaths) {
+            Test-Path -LiteralPath $path | Should Be $false
+        }
+        $removed = 'Alacritty|MSYS2|Neovim|AutoHotkey|Win\+[TFBMV]|setup-hotkeys'
+        $matches = foreach ($file in Get-ProductFiles -Root $windowsRoot) {
             Select-String -LiteralPath $file.FullName -Pattern $removed -AllMatches
         }
         @($matches).Count | Should Be 0

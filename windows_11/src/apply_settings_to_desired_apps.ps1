@@ -1,7 +1,6 @@
 ﻿#Requires -Version 5.1
 param(
     [string]$RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path,
-    [string]$SettingsToml = 'desired-apps-settings.toml',
     [switch]$DryRun,
     [switch]$VerboseMode,
     [switch]$NoReboot
@@ -16,7 +15,7 @@ $assocPs1 = Join-Path $PSScriptRoot 'configure-file-associations.ps1'
 if ($DryRun) {
     Write-Host '[dry-run] Настроить файловые ассоциации.' -ForegroundColor Yellow
 } else {
-    & $assocPs1 -RepoRoot $RepoRoot -SettingsToml $SettingsToml
+    & $assocPs1 -RepoRoot $RepoRoot
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 }
 Invoke-ThroneAutostart

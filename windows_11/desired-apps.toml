@@ -1,95 +1,158 @@
-# Список приложений: winget + GitHub Releases.
-# Настройки (ассоциации и т.д.) — desired-apps-settings.toml
-
+# Приложения описываются один раз. Поле groups управляет --group minimal|full.
+# description выводится в подробном режиме и объясняет назначение программы.
 groups = ["minimal", "full"]
 
 [winget]
 accept_source_agreements = true
 
-[utilities]
-apps = [
-  "7zip.7zip",
-  "voidtools.Everything.Beta",
-  "Obsidian.Obsidian",
-  "Balena.Etcher",
-]
+[[apps]]
+id = "ai_workflow"
+description = "ai_workflow — пользовательские skills, rules и hooks для Cursor."
+source = "workflow"
+groups = ["minimal", "full"]
+repository = "Xander-Lein/ai_workflow"
+installer = "install_and_autosync/install.ps1"
 
-[security]
-apps = [
-  "KeePassXCTeam.KeePassXC",
-]
+[[apps]]
+id = "Git.Git"
+description = "Git — система контроля версий для работы с исходным кодом."
+source = "winget"
+groups = ["minimal", "full"]
 
-[remote]
-apps = [
-  "Tailscale.Tailscale",
-  "Google.GoogleDrive",
-  "qBittorrent.qBittorrent",
-  "Throneproj.Throne", # Throne capability detection only; profile/TUN activation stays manual.
-]
+[[apps]]
+id = "7zip.7zip"
+description = "7-Zip — архиватор файлов."
+source = "winget"
+groups = ["minimal", "full"]
 
-[browser]
-apps = [
-  "Zen-Team.Zen-Browser",
-]
+[[apps]]
+id = "KeePassXCTeam.KeePassXC"
+description = "KeePassXC — локальный менеджер паролей."
+source = "winget"
+groups = ["minimal", "full"]
 
-[development]
-apps = [
-  "Git.Git",
-  "Python.Python.3.12",
-  "GodotEngine.GodotEngine",
-  "Tableau.Public",
-  "Google.PlatformTools",
-]
+[[apps]]
+id = "voidtools.Everything.Beta"
+description = "Everything — быстрый поиск файлов по имени."
+source = "winget"
+groups = ["full"]
 
-[media]
-apps = [
-  "VideoLAN.VLC",
-  "OBSProject.OBSStudio",
-  "KDE.Krita",
-]
+[[apps]]
+id = "Obsidian.Obsidian"
+description = "Obsidian — заметки и база знаний в Markdown."
+source = "winget"
+groups = ["full"]
 
-[github.widno]
-repo = "Xander-Lein/widno"
+[[apps]]
+id = "Balena.Etcher"
+description = "Balena Etcher — запись образов на USB-накопители."
+source = "winget"
+groups = ["full"]
+
+[[apps]]
+id = "Tailscale.Tailscale"
+description = "Tailscale — защищённая mesh-сеть между устройствами."
+source = "winget"
+groups = ["full"]
+
+[[apps]]
+id = "Google.GoogleDrive"
+description = "Google Drive — синхронизация файлов с облаком."
+source = "winget"
+groups = ["full"]
+
+[[apps]]
+id = "qBittorrent.qBittorrent"
+description = "qBittorrent — BitTorrent-клиент."
+source = "winget"
+groups = ["full"]
+
+[[apps]]
+id = "Throneproj.Throne"
+description = "Throne — VPN/proxy-клиент; включение профиля остаётся ручным."
+source = "winget"
+groups = ["full"]
+
+[[apps]]
+id = "Zen-Team.Zen-Browser"
+description = "Zen Browser — браузер на базе Firefox."
+source = "winget"
+groups = ["full"]
+
+[[apps]]
+id = "Python.Python.3.12"
+description = "Python — язык программирования и среда выполнения."
+source = "winget"
+groups = ["full"]
+
+[[apps]]
+id = "GodotEngine.GodotEngine"
+description = "Godot — игровой движок."
+source = "winget"
+groups = ["full"]
+
+[[apps]]
+id = "Tableau.Public"
+description = "Tableau Public — визуализация и публикация данных."
+source = "winget"
+groups = ["full"]
+
+[[apps]]
+id = "Google.PlatformTools"
+description = "Android Platform Tools — adb и fastboot."
+source = "winget"
+groups = ["full"]
+
+[[apps]]
+id = "VideoLAN.VLC"
+description = "VLC — универсальный медиаплеер."
+source = "winget"
+groups = ["full"]
+
+[[apps]]
+id = "OBSProject.OBSStudio"
+description = "OBS Studio — запись экрана и стриминг."
+source = "winget"
+groups = ["full"]
+
+[[apps]]
+id = "KDE.Krita"
+description = "Krita — цифровая живопись и растровая графика."
+source = "winget"
+groups = ["full"]
+
+[[apps]]
+id = "Discord.Discord"
+description = "Discord — голосовое общение и сообщества."
+source = "winget"
+groups = ["full"]
+
+[[apps]]
+id = "Vendicated.Vencord"
+description = "Vencord — модификации Discord."
+source = "winget"
+groups = ["full"]
+
+[[apps]]
+id = "Valve.Steam"
+description = "Steam — магазин и платформа для игр."
+source = "winget"
+groups = ["full"]
+
+[[apps]]
+id = "github.widno"
+description = "Widno — просмотрщик изображений."
+source = "github"
+groups = ["full"]
+repository = "Xander-Lein/widno"
 asset_glob = "Widno-*-Windows-x64-Setup.exe"
 display_name = "Widno"
-detect_exe = "%LOCALAPPDATA%\Programs\Widno\Widno.exe"
+detect_exe = '%LOCALAPPDATA%\Programs\Widno\Widno.exe'
 install_args = "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART"
 
-[communication and games]
-apps = [
-  "Discord.Discord",
-  "Vendicated.Vencord",
-  "Valve.Steam",
-]
-
-[minimal]
-apps = [
-  "7zip.7zip",
-  "KeePassXCTeam.KeePassXC",
-  "Git.Git",
-]
-
-[full]
-apps = [
-  "7zip.7zip",
-  "voidtools.Everything.Beta",
-  "Obsidian.Obsidian",
-  "Balena.Etcher",
-  "KeePassXCTeam.KeePassXC",
-  "Tailscale.Tailscale",
-  "Google.GoogleDrive",
-  "qBittorrent.qBittorrent",
-  "Throneproj.Throne", # Throne capability detection only; profile/TUN activation stays manual.
-  "Zen-Team.Zen-Browser",
-  "Git.Git",
-  "Python.Python.3.12",
-  "GodotEngine.GodotEngine",
-  "Tableau.Public",
-  "Google.PlatformTools",
-  "VideoLAN.VLC",
-  "OBSProject.OBSStudio",
-  "KDE.Krita",
-  "Discord.Discord",
-  "Vendicated.Vencord",
-  "Valve.Steam",
-]
+[[apps.settings]]
+type = "file_association"
+name = "widno_photos"
+prog_id = "Widno.Image"
+friendly_name = "Widno image"
+extensions = [".jpg", ".jpeg", ".png", ".webp", ".gif", ".bmp", ".tif", ".tiff", ".heic"]

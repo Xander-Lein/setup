@@ -18,4 +18,7 @@ setup_system.bat --group full --verbose --no-reboot
 
 ## Cursor AI workflow
 
-Скрипт `windows_11/src/link_ai_workflow_cursor.ps1` только подключает GitHub/ai_workflow к проекту и не меняет настройки редактора.
+`ai_workflow` устанавливается как workflow-интеграция из
+`windows_11/desired-apps.toml`. Setup запускает официальный
+`install_and_autosync/install.ps1`, который выполняет первую синхронизацию и
+регистрирует ежедневное обновление через Task Scheduler.

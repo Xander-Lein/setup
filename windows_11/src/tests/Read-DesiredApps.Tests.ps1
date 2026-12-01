@@ -31,4 +31,24 @@ Describe 'Read-DesiredApps' {
         $cfg.Associations.ContainsKey('widno_photos') | Should Be $true
         @($cfg.Associations['widno_photos'].extensions) | Should Be @('.jpg', '.png')
     }
+
+    It 'parses app records, groups, and nested settings' {
+        $path = Join-Path $fixtures 'app-records.toml'
+        $cfg = Read-DesiredApps -TomlPath $path -Group full
+
+        $cfg.AppIds | Should Be @('Git.Git')
+        $cfg.Apps.Count | Should Be 3
+        ($cfg.Apps | Where-Object id -eq 'Git.Git').description | Should Be 'Git — контроль версий.'
+        $cfg.GitHubApps['widno'].repo | Should Be 'Xander-Lein/widno'
+        $cfg.Associations['widno_photos'].prog_id | Should Be 'Widno.Image'
+        @($cfg.Associations['widno_photos'].extensions) | Should Be @('.jpg', '.png')
+    }
+
+    It 'returns workflow records separately from installable app ids' {
+        $path = Join-Path $fixtures 'app-records.toml'
+        $cfg = Read-DesiredApps -TomlPath $path -Group minimal
+
+        $cfg.AppIds | Should Be @('Git.Git')
+        $cfg.Workflows['ai_workflow'].repository | Should Be 'Xander-Lein/ai_workflow'
+    }
 }
