@@ -5,7 +5,7 @@
 - `setup_system.bat` — полный setup;
 - `download_desired_apps.bat` — установка приложений;
 - `update_desired_apps.bat` — обновление приложений;
-- `apply_settings_to_desired_apps.bat` — языки и файловые ассоциации.
+- `apply_settings_to_desired_apps.bat` — файловые ассоциации и вид Explorer.
 
 Все основные entrypoints поддерживают `--dry-run`, `--verbose`; setup/apply также поддерживают `--no-reboot`. `download`, `update` и `setup` поддерживают `--group minimal|standard|full`. По умолчанию выбирается `standard`.
 

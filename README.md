@@ -4,7 +4,7 @@
 
 | Каталог | Назначение |
 |---|---|
-| [`windows_11/`](windows_11/) | Windows 11: winget, GitHub Releases, языки и ассоциации |
+| [`windows_11/`](windows_11/) | Windows 11: winget, GitHub Releases, ассоциации и Explorer |
 | [`cachyos/`](cachyos/) | Scaffold CachyOS для будущих Niri + Noctalia |
 
 ## Windows 11
