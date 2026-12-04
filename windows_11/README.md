@@ -11,13 +11,19 @@
 
 Профили:
 
-- `minimal` — Git, 7-Zip, KeePassXC, Python, Zen Browser, Throne и
+- `minimal` — Git, 7-Zip, KeePassXC, Python, Zen Browser, Throne, Cursor и
   `ai_workflow`;
-- `standard` — minimal плюс Everything, Obsidian, Tailscale, Google Drive,
-  qBittorrent, Widno, Platform Tools, VLC, Discord, Vencord и Steam;
-- `full` — standard плюс Balena Etcher, Godot, Krita, OBS Studio и Tableau.
+- `standard` — minimal плюс Docker, GitHub CLI, Everything, Obsidian, Tailscale,
+  Google Drive, qBittorrent, Widno, Platform Tools, VLC, Discord, Vencord и
+  Steam;
+- `full` — standard плюс Balena Etcher, AnyDesk, Godot, Krita, OBS Studio и
+  Tableau.
 
 Throne устанавливается как обычное приложение, но его профиль/TUN не переключаются автоматически: сценарий выполняет только безопасную capability detection и предупреждает о ручном шаге, если надёжная поддержка не обнаружена.
+
+`setup_system.bat` также задаёт для стандартного вида Проводника отсутствие
+группировки и сортировку по имени по возрастанию. Для уже открытых окон
+Проводника изменения могут стать видны после их закрытия и повторного открытия.
 
 Удаление приложений выполняется только через `delete_desired_apps.bat` по явному действию пользователя и не запускается тестами.
 
