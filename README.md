@@ -20,11 +20,13 @@ setup_system.bat --group standard --verbose --no-reboot
 
 Профили:
 
-- `minimal` — Git, 7-Zip, KeePassXC, Python, Zen Browser, Throne и
+- `minimal` — Git, 7-Zip, KeePassXC, Python, Zen Browser, Throne, Cursor и
   `ai_workflow`;
-- `standard` — minimal плюс Everything, Obsidian, Tailscale, Google Drive,
-  qBittorrent, Widno, Platform Tools, VLC, Discord, Vencord и Steam;
-- `full` — standard плюс Balena Etcher, Godot, Krita, OBS Studio и Tableau.
+- `standard` — minimal плюс Docker, GitHub CLI, Everything, Obsidian, Tailscale,
+  Google Drive, qBittorrent, Widno, Platform Tools, VLC, Discord, Vencord и
+  Steam;
+- `full` — standard плюс Balena Etcher, AnyDesk, Godot, Krita, OBS Studio и
+  Tableau.
 
 ## Cursor AI workflow
 

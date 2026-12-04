@@ -14,6 +14,24 @@ repository = "Xander-Lein/ai_workflow"
 installer = "install_and_autosync/install.ps1"
 
 [[apps]]
+id = "Anysphere.Cursor"
+description = "Cursor — редактор кода с интеграцией AI."
+source = "winget"
+groups = ["minimal", "standard", "full"]
+
+[[apps]]
+id = "Docker.DockerDesktop"
+description = "Docker Desktop — контейнеры и локальная разработка."
+source = "winget"
+groups = ["standard", "full"]
+
+[[apps]]
+id = "GitHub.cli"
+description = "GitHub CLI — работа с GitHub из командной строки."
+source = "winget"
+groups = ["standard", "full"]
+
+[[apps]]
 id = "Git.Git"
 description = "Git — система контроля версий для работы с исходным кодом."
 source = "winget"
@@ -50,6 +68,12 @@ source = "winget"
 groups = ["full"]
 
 [[apps]]
+id = "AnyDesk.AnyDesk"
+description = "AnyDesk — удалённый доступ к компьютерам."
+source = "winget"
+groups = ["full"]
+
+[[apps]]
 id = "Tailscale.Tailscale"
 description = "Tailscale — защищённая mesh-сеть между устройствами."
 source = "winget"
@@ -80,7 +104,7 @@ source = "winget"
 groups = ["minimal", "standard", "full"]
 
 [[apps]]
-id = "Python.Python.3.12"
+id = "Python.Python.3.14"
 description = "Python — язык программирования и среда выполнения."
 source = "winget"
 groups = ["minimal", "standard", "full"]
@@ -108,6 +132,14 @@ id = "VideoLAN.VLC"
 description = "VLC — универсальный медиаплеер."
 source = "winget"
 groups = ["standard", "full"]
+
+[[apps.settings]]
+type = "file_association"
+name = "vlc_media"
+prog_id = "VLC.Media"
+friendly_name = "VLC media"
+exe = "%ProgramFiles%\VideoLAN\VLC\vlc.exe"
+extensions = [".mp4", ".mkv", ".avi", ".mov", ".wmv", ".flv", ".webm", ".m4v", ".mpeg", ".mpg", ".ts", ".m2ts", ".mp3", ".flac", ".wav", ".ogg", ".opus", ".m4a", ".aac"]
 
 [[apps]]
 id = "OBSProject.OBSStudio"

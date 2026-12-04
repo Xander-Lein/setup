@@ -134,6 +134,19 @@ Describe 'Windows setup acceptance requirements' {
         @($standard | Where-Object { -not $full.Contains($_) }).Count | Should Be 0
     }
 
+    It 'configures VLC associations and Explorer defaults' {
+        $desiredText = Get-Text -Path (Join-Path $windowsRoot 'desired-apps.toml')
+        $desiredText | Should Match 'id = "VideoLAN\.VLC"'
+        $desiredText | Should Match 'prog_id = "VLC\.Media"'
+        $desiredText | Should Match 'exe = "%ProgramFiles%\\VideoLAN\\VLC\\vlc\.exe"'
+        $utilitiesText = Get-Text -Path (Join-Path $windowsRoot 'src\modules\configure_system_utilities.ps1')
+        $utilitiesText | Should Match 'GroupBy'
+        $utilitiesText | Should Match 'System\.ItemNameDisplay'
+        $utilitiesText | Should Match 'BagMRU'
+        $applyText = Get-Text -Path (Join-Path $windowsRoot 'src\apply_settings_to_desired_apps.ps1')
+        $applyText | Should Match 'RestartExplorer'
+    }
+
     It 'keeps app removal out of the acceptance run' {
         $testFiles = Get-ChildItem -LiteralPath $PSScriptRoot -Recurse -File -Filter '*.ps1'
         $unsafe = foreach ($file in $testFiles) {
