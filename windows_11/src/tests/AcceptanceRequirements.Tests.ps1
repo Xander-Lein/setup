@@ -49,12 +49,10 @@ Describe 'Windows setup acceptance requirements' {
         @($matches).Count | Should Be 0
     }
 
-    It 'preserves Russian and Polish languages and the default input method' {
+    It 'does not change Windows language settings' {
         $utilities = Join-Path $windowsRoot 'src\modules\configure_system_utilities.ps1'
         $text = Get-Text -Path $utilities
-        $text | Should Match 'ru-RU'
-        $text | Should Match 'pl-PL'
-        $text | Should Match '0419:00000419'
+        $text | Should Not Match 'Get-WinUserLanguageList|Set-WinUserLanguageList|Set-WinDefaultInputMethodOverride|Set-WinUILanguageOverride'
     }
 
     It 'supports dry-run, verbose, and no-reboot in the public Windows CLI' {
