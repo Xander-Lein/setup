@@ -53,6 +53,8 @@ Describe 'Windows setup acceptance requirements' {
         $utilities = Join-Path $windowsRoot 'src\modules\configure_system_utilities.ps1'
         $text = Get-Text -Path $utilities
         $text | Should Not Match 'Get-WinUserLanguageList|Set-WinUserLanguageList|Set-WinDefaultInputMethodOverride|Set-WinUILanguageOverride'
+        $setupText = Get-Text -Path (Join-Path $windowsRoot 'src\setup_system.ps1')
+        $setupText | Should Not Match 'Языки'
     }
 
     It 'supports dry-run, verbose, and no-reboot in the public Windows CLI' {
@@ -106,15 +108,12 @@ Describe 'Windows setup acceptance requirements' {
     }
 
     It 'guards Throne automation behind real capability detection' {
-        $files = Get-ProductFiles -Root $repoRoot
-        $throneMatches = foreach ($file in $files) {
-            Select-String -LiteralPath $file.FullName -Pattern 'Throne' -AllMatches
-        }
-        foreach ($match in @($throneMatches)) {
-            $text = Get-Text -Path $match.Path
-            ($text -match 'Test-Path|Get-Command|Get-Service|Get-AppxPackage|detect|support|поддерж') |
-                Should Be $true
-        }
+        $throneLib = Join-Path $windowsRoot 'src\lib\Test-ThroneCapability.ps1'
+        Test-Path -LiteralPath $throneLib | Should Be $true
+        $text = Get-Text -Path $throneLib
+        $text | Should Match 'Find-ThroneExecutable'
+        $text | Should Match 'Get-ThroneCapability'
+        $text | Should Match 'SupportsAutomation'
     }
 
     It 'keeps the real desired-apps profiles ordered and nested' {

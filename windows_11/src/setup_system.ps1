@@ -15,7 +15,7 @@ try {
     $download = Join-Path $PSScriptRoot 'download_desired_apps.ps1'
     Invoke-SetupStep -Name 'Приложения' -ScriptPath $download -Arguments @{ RepoRoot=$RepoRoot; Group=$Group; DryRun=$DryRun; VerboseMode=$VerboseMode }
     $apply = Join-Path $PSScriptRoot 'apply_settings_to_desired_apps.ps1'
-    Invoke-SetupStep -Name 'Языки и ассоциации' -ScriptPath $apply -Arguments @{ RepoRoot=$RepoRoot; DryRun=$DryRun; VerboseMode=$VerboseMode; NoReboot=$NoReboot }
+    Invoke-SetupStep -Name 'Ассоциации и Explorer' -ScriptPath $apply -Arguments @{ RepoRoot=$RepoRoot; DryRun=$DryRun; VerboseMode=$VerboseMode; NoReboot=$NoReboot }
     Write-Host "`nПолная настройка Windows завершена." -ForegroundColor Green
     exit 0
 } catch { Write-Error $_; exit 1 } finally { if ($runtime) { Stop-SetupRuntime } }
