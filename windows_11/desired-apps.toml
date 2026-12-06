@@ -93,7 +93,7 @@ groups = ["standard", "full"]
 
 [[apps]]
 id = "Throneproj.Throne"
-description = "Throne — VPN/proxy-клиент; включение профиля остаётся ручным."
+description = "Throne — VPN/proxy-клиент; setup запускает exe после установки."
 source = "winget"
 groups = ["minimal", "standard", "full"]
 

@@ -6,7 +6,7 @@ param(
     [switch]$NoReboot
 )
 $ErrorActionPreference = 'Stop'
-. (Join-Path $PSScriptRoot 'lib\Test-ThroneCapability.ps1') # Throne capability detection only.
+. (Join-Path $PSScriptRoot 'lib\Test-ThroneCapability.ps1')
 . (Join-Path $PSScriptRoot 'lib\Invoke-SessionSettingsRefresh.ps1')
 Write-Host '=== Apply settings to desired apps ===' -ForegroundColor Cyan
 $systemPs1 = Join-Path $PSScriptRoot 'modules\configure_system_utilities.ps1'
@@ -19,7 +19,7 @@ if ($DryRun) {
     & $assocPs1 -RepoRoot $RepoRoot
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 }
-Invoke-ThroneAutostart
+Invoke-ThroneAutostart -DryRun:$DryRun
 Invoke-SessionSettingsRefresh -RestartExplorer -DryRun:$DryRun
 Write-Host 'Готово.' -ForegroundColor Green
 exit 0
