@@ -131,6 +131,17 @@ Describe 'Windows setup acceptance requirements' {
         @($standard | Where-Object { -not $full.Contains($_) }).Count | Should Be 0
     }
 
+    It 'ships the Throne ai routing profile and GUI instructions' {
+        $throneDir = Join-Path $windowsRoot 'src\throne'
+        Test-Path -LiteralPath (Join-Path $throneDir 'routing-ai.txt') | Should Be $true
+        $readme = Get-Text -Path (Join-Path $throneDir 'README.md')
+        $readme | Should Match 'routing-ai\.txt'
+        $readme | Should Match 'Запускать вместе с системой'
+        Test-Path -LiteralPath (Join-Path $windowsRoot 'src\lib\ThroneRoutingProfile.ps1') | Should Be $true
+        $apply = Get-Text -Path (Join-Path $windowsRoot 'src\apply_settings_to_desired_apps.ps1')
+        $apply | Should Not Match 'THRONE_KEY|thronectl'
+    }
+
     It 'configures VLC associations and Explorer defaults' {
         $desiredText = Get-Text -Path (Join-Path $windowsRoot 'desired-apps.toml')
         $desiredText | Should Match 'id = "VideoLAN\.VLC"'
