@@ -18,7 +18,7 @@
 Файл `routing-ai.txt` содержит одну строку `throne://route/...`:
 
 - **Direct** — всё остальное;
-- **Proxy** — Cursor, OpenAI/ChatGPT, Grok, процессы `cursor.exe` / `Cursor.exe` (без `node.exe`).
+- **Proxy** — Cursor, OpenAI/ChatGPT, Grok; процесс только `Cursor.exe` (регистр важен, без `node.exe`).
 
 Импорт:
 

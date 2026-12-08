@@ -23,6 +23,7 @@ Describe 'Throne routing profile ai' {
         ($domains -contains 'grok.com') | Should Be $true
         $processes = [string[]]@($profile.rules[1].process_name)
         ($processes -contains 'node.exe') | Should Be $false
-        $processes | Should Be @('cursor.exe', 'Cursor.exe')
+        ($processes -contains 'cursor.exe') | Should Be $false
+        $processes | Should Be @('Cursor.exe')
     }
 }
