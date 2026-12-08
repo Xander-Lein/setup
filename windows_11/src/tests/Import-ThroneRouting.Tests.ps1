@@ -24,8 +24,9 @@ Describe 'Throne routing profile ai' {
         ($domains -contains 'x.ai') | Should Be $true
         ($domains -contains 'grok.com') | Should Be $true
         $processes = [string[]]@($processRule.process_name)
-        ($processes -contains 'node.exe') | Should Be $false
-        ($processes -contains 'cursor.exe') | Should Be $false
-        $processes | Should Be @('Cursor.exe')
+        @($processes | Where-Object { $_ -ceq 'node.exe' }).Count | Should Be 0
+        @($processes | Where-Object { $_ -ceq 'cursor.exe' }).Count | Should Be 0
+        $processes.Count | Should Be 1
+        $processes[0] | Should Be 'Cursor.exe'
     }
 }
