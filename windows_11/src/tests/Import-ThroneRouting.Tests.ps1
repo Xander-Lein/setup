@@ -18,10 +18,12 @@ Describe 'Throne routing profile ai' {
         $profile.name | Should Be 'ai'
         $profile.default_outbound | Should Be 'direct'
         $profile.kind | Should Be 'throne-route-profile'
-        $domains = [string[]]@($profile.rules[0].domain)
+        $addressRule = @($profile.rules | Where-Object { $_.type -eq 'simple_address_proxy' } | Select-Object -First 1)
+        $processRule = @($profile.rules | Where-Object { $_.type -eq 'simple_process_name_proxy' } | Select-Object -First 1)
+        $domains = [string[]]@($addressRule.domain)
         ($domains -contains 'x.ai') | Should Be $true
         ($domains -contains 'grok.com') | Should Be $true
-        $processes = [string[]]@($profile.rules[1].process_name)
+        $processes = [string[]]@($processRule.process_name)
         ($processes -contains 'node.exe') | Should Be $false
         ($processes -contains 'cursor.exe') | Should Be $false
         $processes | Should Be @('Cursor.exe')
