@@ -28,6 +28,9 @@ setup_system.bat --group standard --verbose --no-reboot
 - `full` — standard плюс Balena Etcher, AnyDesk, Godot, Krita, OBS Studio и
   Tableau.
 
+Throne (VPN, TUN, routing **ai**): см.
+[`windows_11/src/throne/README.md`](windows_11/src/throne/README.md).
+
 ## Cursor AI workflow
 
 `ai_workflow` устанавливается как workflow-интеграция из
